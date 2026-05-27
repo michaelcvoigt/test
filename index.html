@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusFlow — Reclaim your focus</title>
+<style>
+  :root {
+    --bg: #0F172A;        /* dark navy */
+    --bg-soft: #1E293B;   /* softer navy for cards */
+    --accent: #E8DCC6;    /* warm beige accent */
+    --white: #F8FAFC;     /* off-white text */
+    --text: #E2E8F0;      /* main text */
+    --muted: #94A3B8;     /* muted text */
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+  
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  
+  /* Nav */
+  .nav {
+    padding: 24px 0;
+    background: var(--bg);
+    border-bottom: 1px solid rgba(248, 250, 252, 0.06);
+  }
+  
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+  
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  
+  .nav-links a:hover {
+    color: var(--white);
+  }
+  
+  .nav-cta {
+    display: flex;
+    gap: 12px;
+  }
+  
+  .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(248, 250, 252, 0.15);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--bg-soft);
+  }
+  
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: var(--shadow);
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 35px rgba(232, 220, 198, 0.2);
+  }
+  
+  /* Hero */
+  .hero {
+    padding: 120px 0 80px;
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(30, 41, 59, 0.8) 0%, var(--bg) 60%);
+  }
+  
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: center;
+  }
+  
+  .hero h1 {
+    font-size: 56px;
+    line-height: 1.1;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  
+  .hero p {
+    font-size: 20px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+  
+  .hero .btn-primary {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+  
+  .hero-illustration {
+    width: 100%;
+    height: auto;
+  }
+  
+  /* Features */
+  .features {
+    padding: 100px 0;
+    background: var(--bg);
+  }
+  
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+  }
+  
+  .card {
+    background: var(--bg-soft);
+    padding: 40px 32px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(248, 250, 252, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+  
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(232, 220, 198, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  
+  .card h3 {
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  
+  .card p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  
+  .section-title {
+    text-align: center;
+    font-size: 36px;
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  
+  /* Trust */
+  .trust {
+    padding: 60px 0;
+    background: var(--bg-soft);
+    text-align: center;
+  }
+  
+  .trust p {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  
+  .trust-logos {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    color: var(--white);
+    font-weight: 600;
+    opacity: 0.6;
+  }
+  
+  /* Footer */
+  .footer {
+    padding: 60px 0 40px;
+    background: var(--bg);
+    border-top: 1px solid rgba(248, 250, 252, 0.06);
+  }
+  
+  .footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  
+  .footer-links {
+    display: flex;
+    gap: 32px;
+  }
+  
+  .footer-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  
+  .footer-links a:hover {
+    color: var(--white);
+  }
+  
+  .copyright {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  
+  @media (max-width: 900px) {
+    .hero-grid, .features-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero {
+      padding: 80px 0 60px;
+    }
+    .hero h1 {
+      font-size: 40px;
+    }
+    .nav-links {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="logo">FocusFlow</div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#" class="btn btn-secondary">Sign In</a>
+        <a href="#" class="btn btn-primary">Start Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Reclaim your focus in a distracted world</h1>
+        <p>AI that helps you stay calm, organized, and productive</p>
+        <a href="#" class="btn btn-primary">Try for Free</a>
+      </div>
+      <div>
+        <svg class="hero-illustration" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="80" y="120" width="340" height="220" rx="12" fill="#1E293B"/>
+          <rect x="100" y="140" width="300" height="180" rx="8" fill="#0F172A"/>
+          <circle cx="400" cy="100" r="40" fill="#E8DCC6" opacity="0.08"/>
+          <circle cx="120" cy="80" r="24" fill="#E8DCC6" opacity="0.08"/>
+          <path d="M250 200 L270 180 L290 200 L270 220 Z" fill="#E8DCC6" opacity="0.3"/>
+          <rect x="180" y="250" width="140" height="8" rx="4" fill="#1E293B"/>
+          <rect x="200" y="270" width="100" height="8" rx="4" fill="#1E293B"/>
+          <circle cx="250" cy="180" r="20" fill="#E8DCC6"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title">Built for deep work</h2>
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8DCC6" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>Deep Focus Mode</h3>
+          <p>Block distractions and enter flow state with AI that adapts to your rhythm and energy levels.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8DCC6" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14,2 14,8 20,8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <h3>Smart Daily Journal</h3>
+          <p>Reflect and plan with AI-guided prompts that help you track progress without the overhead.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8DCC6" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3>AI Task Assistant</h3>
+          <p>Break down complex projects, prioritize what matters, and get gentle nudges when you need them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="container">
+      <p>Trusted by teams at</p>
+      <div class="trust-logos">
+        <span>Google</span>
+        <span>Notion</span>
+        <span>Calm</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="logo">FocusFlow</div>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="copyright">© 2026 FocusFlow. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
